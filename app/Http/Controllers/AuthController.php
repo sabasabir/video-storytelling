@@ -66,10 +66,8 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ]);
-
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-
             // If AJAX request → return JSON
             if ($request->ajax()) {
                 return response()->json([
@@ -78,11 +76,9 @@ class AuthController extends Controller
                     'message' => 'Login successful.',
                 ]);
             }
-
             // Normal request → redirect
             return redirect()->route('dashboard');
         }
-
         // If AJAX request → return JSON error
         if ($request->ajax()) {
             return response()->json([
@@ -112,7 +108,6 @@ class AuthController extends Controller
         ]);
 
         $user = auth()->user();
-
         if (!Hash::check($request->current_password, $user->password)) {
             return response()->json([
                 'success' => false,

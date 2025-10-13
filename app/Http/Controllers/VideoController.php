@@ -3,24 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Video;
+use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class VideoController extends Controller
 {
-    // Fetch user videos
+    use ApiResponseTrait;
+
     public function index(Request $request)
     {
         $videos = Video::where('user_id', Auth::id())->latest()->get();
-
-        if ($request->ajax()) {
-            // Return only the rendered component for AJAX refresh
-            return view('components.video-list', compact('videos'))->render();
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'videos' => $videos,
+            ]);
         }
 
         return view('dashboard.index', compact('videos'));
     }
+    public function get(Request $request)
+    {
+        try {
+            $videos = Video::where('user_id', Auth::id())
+                ->latest()
+                ->get(['id', 'title', 'thumbnail', 'file_path','status', 'size', 'created_at']);
+
+            if ($videos->isEmpty()) {
+                return $this->successResponse([
+                    'count' => 0,
+                    'videos' => [],
+                ], 'No videos found.');
+            }
+
+            return $this->successResponse([
+                'count' => $videos->count(),
+                'videos' => $videos,
+            ], 'Videos retrieved successfully.');
+        } catch (\Exception $e) {
+            return $this->errorResponse('Failed to load videos.', $e->getMessage());
+        }
+    }
+
 
     public function store(Request $request)
     {
