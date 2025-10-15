@@ -4,12 +4,14 @@ import Auth from "./Auth";
 import ForgotPassword from "../pages/ForgotPassword";
 import ResetPassword from "../pages/ResetPassword";
 import Dashboard from "../pages/Dashboard";
+import ChangePassword from "../pages/ChangePassword";
 import ProtectedRoute from "../components/ProtectedRoute";
 
 export default function App() {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/login" element={<Auth />} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
@@ -23,7 +25,15 @@ export default function App() {
                         </ProtectedRoute>
                     }
                 />
-            </Routes>
-        </BrowserRouter>
+                <Route
+                    path="/change-password"
+                    element={
+                        <ProtectedRoute>
+                            <ChangePassword />
+                        </ProtectedRoute>
+                    }
+                />
+        </Routes>
+        </BrowserRouter >
     );
 }

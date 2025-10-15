@@ -14,17 +14,19 @@ use Illuminate\Http\Request;
 
 Route::get('/', function () {
     if (Auth::check()) {
-        return redirect()->route('dashboard'); // or wherever you want logged-in users to go
+        return redirect('/dashboard'); // or wherever you want logged-in users to go
     }
-    return redirect()->route('login.form');
+    return redirect('/login');
 });
 
 
 
 $reactRoutes = [
+    'login',
     'auth',
     'forgot-password',
     'reset-password',
+    'change-password',
     'dashboard',
 ];
 
@@ -37,11 +39,6 @@ foreach ($reactRoutes as $route) {
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'register']);
 
-Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register.form');
-Route::post('/register', [AuthController::class, 'register'])->name('register');
-
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login.form');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
 
 
 Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('google.login');
@@ -52,12 +49,12 @@ Route::middleware('auth:sanctum')->group(function () {
     // Route::get('/dashboard', [VideoController::class, 'index'])->name('dashboard');
     Route::get('/get/videos', [VideoController::class, 'get'])->name('videos.get');
     // Route::post('/videos', [VideoController::class, 'store'])->name('videos.store');
-    Route::delete('/videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
     Route::get('/videos/{video}/stream', [VideoController::class, 'stream'])->name('videos.stream');
     Route::post('/videos/chunks', [VideoController::class, 'uploadChunk'])->name('videos.chunks');
     Route::post('/videos/{video}/thumbnail', [VideoController::class, 'storeThumbnail']);
+    Route::delete('/videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
 
-    Route::match(['get', 'post'], '/change-password', [AuthController::class, 'changePassword'])->name('password.change');
+    Route::post('password/change', [AuthController::class, 'changePassword'])->name('password.change');
 });
 Route::middleware('auth:sanctum')->get('/get/user', function (Request $request) {
     return response()->json($request->user());

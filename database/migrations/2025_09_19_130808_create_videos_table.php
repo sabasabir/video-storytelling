@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); 
             $table->string('title')->nullable(); 
-            $table->string('file_path'); 
+            $table->text('file_path'); 
+            $table->text('thumbnail'); 
             $table->unsignedBigInteger('size'); 
             $table->string('status')->default('processing'); 
             $table->string('duration')->nullable(); 

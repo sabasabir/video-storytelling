@@ -29,7 +29,7 @@ class VideoController extends Controller
         try {
             $videos = Video::where('user_id', Auth::id())
                 ->latest()
-                ->get(['id', 'title', 'thumbnail', 'file_path','status', 'size', 'created_at']);
+                ->get(['id', 'title', 'thumbnail', 'file_path', 'status', 'size', 'created_at']);
 
             if ($videos->isEmpty()) {
                 return $this->successResponse([
@@ -151,18 +151,23 @@ class VideoController extends Controller
 
     public function destroy(Video $video)
     {
-        if ($video->user_id !== Auth::id()) {
-            return response()->json(['error' => 'Unauthorized.'], 403);
+        try {
+            if ($video->user_id !== Auth::id()) {
+                return $this->errorResponse('Unauthorized action.', 'Forbidden', 403);
+            }
+            if ($video->file_path && Storage::disk('local')->exists($video->file_path)) {
+                Storage::disk('local')->delete($video->file_path);
+            }
+            if ($video->thumbnail && Storage::disk('public')->exists($video->thumbnail)) {
+                Storage::disk('public')->delete($video->thumbnail);
+            }
+            $video->delete();
+
+            return $this->successResponse([
+            ], 'Video deleted successfully.');
+        } catch (\Exception $e) {
+            return $this->errorResponse('Failed to delete video.', $e->getMessage());
         }
-
-        // Delete physical file if exists
-        if (Storage::disk('local')->exists($video->file_path)) {
-            Storage::disk('local')->delete($video->file_path);
-        }
-
-        $video->delete();
-
-        return response()->json(['success' => true]);
     }
 
     /**

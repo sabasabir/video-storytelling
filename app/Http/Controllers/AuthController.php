@@ -6,9 +6,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Traits\ApiResponseTrait;
 
 class AuthController extends Controller
 {
+    use ApiResponseTrait;
     // Show forms
     public function showRegisterForm()
     {
@@ -72,7 +74,7 @@ class AuthController extends Controller
             if ($request->ajax()) {
                 return response()->json([
                     'success' => true,
-                    'redirect' => route('dashboard'),
+                    'redirect' => 'dashboard',
                     'message' => 'Login successful.',
                 ]);
             }
@@ -98,28 +100,28 @@ class AuthController extends Controller
     // Change Password
     public function changePassword(Request $request)
     {
-        if ($request->isMethod('get')) {
-            return view('auth.change-password');
+        try {
+            $request->validate([
+                'current_password' => 'required',
+                'password' => 'required|confirmed|min:6',
+            ]);
+            $user = $request->user();
+            if (!Hash::check($request->current_password, $user->password)) {
+                return $this->errorResponse(
+                    'Current password is incorrect.',
+                    'Unauthorized',
+                    400
+                );
+            }
+            $user->update([
+                'password' => Hash::make($request->password),
+            ]);
+            return $this->successResponse([], 'Password updated successfully.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return $this->errorResponse('Validation failed.', $e->errors(), 422);
+        } catch (\Exception $e) {
+            return $this->errorResponse('Failed to update password.', $e->getMessage(), 500);
         }
-
-        $request->validate([
-            'current_password' => 'required',
-            'password' => 'required|confirmed|min:6',
-        ]);
-
-        $user = auth()->user();
-        if (!Hash::check($request->current_password, $user->password)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Current password is incorrect'
-            ], 400);
-        }
-
-        $user->update([
-            'password' => Hash::make($request->password)
-        ]);
-
-        return back()->with('status', 'Password updated successfully!');
     }
 
 

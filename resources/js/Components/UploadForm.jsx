@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
 import axios from "../utils/api";
+import { showToast } from "../utils/toast";
 
 export default function UploadForm({ maxMb = 100 }) {
     const [progress, setProgress] = useState(0);
@@ -40,7 +41,6 @@ export default function UploadForm({ maxMb = 100 }) {
             for (let start = 0; start < file.size; start += CHUNK_SIZE) {
                 const chunk = file.slice(start, start + CHUNK_SIZE);
                 const formData = new FormData();
-
                 formData.append("chunk", chunk);
                 formData.append("fileName", file.name);
                 formData.append("start", start);
@@ -60,11 +60,12 @@ export default function UploadForm({ maxMb = 100 }) {
 
             // ✅ Thumbnail upload after chunks finish
             await uploadThumbnail(file, currentVideoId);
-
-            alert("✅ Upload complete!");
+            
+            showToast("Video Upload successfully!");
         } catch (err) {
             console.error(err);
             setError("❌ Upload failed. Please try again.");
+            showToast("Upload failed. Please try again.", "error");
         } finally {
             setUploading(false);
             setProgress(0);
@@ -126,9 +127,7 @@ export default function UploadForm({ maxMb = 100 }) {
                     onChange={handleFileSelect}
                 />
             </label>
-
             {error && <div className="text-danger mt-3 fw-semibold">{error}</div>}
-
             {uploading && (
                 <div className="mt-4">
                     <div className="progress" style={{ height: "20px" }}>
