@@ -45,13 +45,13 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="form-outer-container">
-      <div className="main-container">
+    <div className="auth-outer-container">
+      <div className="auth-container">
          <div className="auth-form-header">Reset Password</div>
         {status && <div className="alert alert-success">{status}</div>}
         {error && <div className="alert alert-danger">{error}</div>}
 
-        <div className="form-container active">
+        <div className="auth-form-container active">
           <form onSubmit={handleSubmit}>
             <input type="hidden" name="token" value={token} />
 

@@ -14,7 +14,7 @@ class VideoController extends Controller
 
     public function index(Request $request)
     {
-        $videos = Video::where('user_id', Auth::id())->latest()->get();
+        $videos = Video::with('user')->latest()->get();
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
                 'success' => true,
@@ -27,9 +27,9 @@ class VideoController extends Controller
     public function get(Request $request)
     {
         try {
-            $videos = Video::where('user_id', Auth::id())
+            $videos = Video::with('user')
                 ->latest()
-                ->get(['id', 'title', 'thumbnail', 'file_path', 'status', 'size', 'created_at']);
+                ->get();
 
             if ($videos->isEmpty()) {
                 return $this->successResponse([
@@ -44,6 +44,40 @@ class VideoController extends Controller
             ], 'Videos retrieved successfully.');
         } catch (\Exception $e) {
             return $this->errorResponse('Failed to load videos.', $e->getMessage());
+        }
+    }
+
+    public function show($id)
+    {
+        try {
+            $video = Video::with([
+                'user',
+                'likes',
+                'comments.user',
+            ])->findOrFail($id);
+
+
+            // $video->increment('views');
+
+            // Build a full URL for thumbnail & stream
+            $video->thumbnail_url = $video->thumbnail ? asset('storage/' . $video->thumbnail) : null;
+            $video->stream_url = route('videos.stream', $video->id);
+
+            return response()->json([
+                'success' => true,
+                'video' => $video,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Video not found.',
+            ], 404);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to retrieve video.',
+                'error' => $e->getMessage(),
+            ], 500);
         }
     }
 
@@ -163,8 +197,7 @@ class VideoController extends Controller
             }
             $video->delete();
 
-            return $this->successResponse([
-            ], 'Video deleted successfully.');
+            return $this->successResponse([], 'Video deleted successfully.');
         } catch (\Exception $e) {
             return $this->errorResponse('Failed to delete video.', $e->getMessage());
         }

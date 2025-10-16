@@ -24,4 +24,18 @@ class Video extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function comments()
+    {
+        return $this->morphMany(\App\Models\Comment::class, 'commentable');
+    }
+
+    public function likes()
+    {
+        return $this->morphMany(\App\Models\Like::class, 'likeable');
+    }
+
+    public function views()
+    {
+        return $this->hasMany(\App\Models\VideoView::class);
+    }
 }

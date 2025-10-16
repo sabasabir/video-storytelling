@@ -65,18 +65,18 @@ export default function Auth() {
   };
 
   return (
-    <div className="form-outer-container">
-      <div className="main-container">
+    <div className="auth-outer-container">
+      <div className="auth-container">
         {/* Tabs */}
-        <div className="tabs">
+        <div className="auth-tabs">
           <div
-            className={`tab ${activeTab === "login" ? "active" : ""}`}
+            className={`auth-tab ${activeTab === "login" ? "active" : ""}`}
             onClick={() => switchTab("login")}
           >
             Login
           </div>
           <div
-            className={`tab ${activeTab === "signup" ? "active" : ""}`}
+            className={`auth-tab ${activeTab === "signup" ? "active" : ""}`}
             onClick={() => switchTab("signup")}
           >
             Signup
@@ -90,7 +90,7 @@ export default function Auth() {
 
         {/* Login Form */}
         {activeTab === "login" && (
-          <div className="form-container active mt-3" id="login-form">
+          <div className="auth-form-container active mt-3" id="login-form">
             <h2>Welcome Back App</h2>
 
             <form onSubmit={handleLogin}>
@@ -142,7 +142,7 @@ export default function Auth() {
 
         {/* Signup Form */}
         {activeTab === "signup" && (
-          <div className="form-container mt-3" id="signup-form">
+          <div className="auth-form-container mt-3" id="signup-form">
             <h2>Create Account</h2>
             <form onSubmit={handleRegister}>
               <div className="form-row d-flex">

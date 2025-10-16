@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./components/App";
-import "bootstrap/dist/css/bootstrap.min.css"; // Import Bootstrap
-import "bootstrap/dist/js/bootstrap.bundle.min.js"; // Optional JS (for modals, etc.)
+import "bootstrap/dist/css/bootstrap.min.css"; 
+import "bootstrap/dist/js/bootstrap.bundle.min.js"; 
 
 // ✅ CSS Imports
 import "bootstrap/dist/css/bootstrap.min.css";

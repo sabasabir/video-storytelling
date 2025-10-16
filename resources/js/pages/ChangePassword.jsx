@@ -66,13 +66,13 @@ export default function ChangePassword() {
   };
 
   return (
-    <div className="form-outer-container">
-      <div className="main-container">
+    <div className="auth-outer-container">
+      <div className="auth-container">
         <div className="tabs">
           <div className="tab active">Change Password</div>
         </div>
 
-        <div className="form-container active">
+        <div className="auth-form-container active">
           <h2>Update Your Password</h2>
 
           <form onSubmit={handleSubmit}>

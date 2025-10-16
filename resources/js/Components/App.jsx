@@ -5,7 +5,8 @@ import ForgotPassword from "../pages/ForgotPassword";
 import ResetPassword from "../pages/ResetPassword";
 import Dashboard from "../pages/Dashboard";
 import ChangePassword from "../pages/ChangePassword";
-import ProtectedRoute from "../components/ProtectedRoute";
+import ProtectedRoute from "../Components/ProtectedRoute";
+import VideoPlayerPage from "../pages/VideoPlayerPage";
 
 export default function App() {
     return (
@@ -33,6 +34,8 @@ export default function App() {
                         </ProtectedRoute>
                     }
                 />
+              <Route path="/watch/:id" element={<VideoPlayerPage />} />  
+
         </Routes>
         </BrowserRouter >
     );

@@ -28,13 +28,13 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="form-outer-container">
-      <div className="main-container">
+    <div className="auth-outer-container">
+      <div className="auth-container">
          <div className="auth-form-header">Forgot Password</div>
         {status && <div className="alert alert-success">{status}</div>}
         {error && <div className="alert alert-danger">{error}</div>}
 
-        <div className="form-container active">
+        <div className="auth-form-container active">
          
           <p className="extra-text">
             Enter your registered email address to receive a reset link.

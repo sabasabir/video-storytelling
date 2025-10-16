@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "../utils/api";
-import Navbar from "../components/Navbar";
+import Navbar from "../Components/Navbar";
 import VideoList from "../components/VideoList";
 import UploadForm from "../components/UploadForm";
-
-import "../../css/dashboard.css";
 
 export default function Dashboard() {
     const [activeTab, setActiveTab] = useState("videos");
