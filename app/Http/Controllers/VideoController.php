@@ -206,7 +206,7 @@ class VideoController extends Controller
     /**
      * Stream video with HTTP Range support so browser can seek.
      */
-    public function stream(Video $video, Request $request)
+    public function streamold(Video $video, Request $request)
     {
         // Ownership check
         if ($video->user_id !== Auth::id()) {
@@ -259,5 +259,92 @@ class VideoController extends Controller
 
         // No range header — send full file
         return response()->file($fullPath, $headers);
+    }
+    public function stream(Video $video, Request $request)
+    {
+        // Optional: remove this check if videos should be public
+        if ($video->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $fullPath = storage_path('app/private/' . $video->file_path);
+        if (!file_exists($fullPath)) {
+            abort(404, 'Video file not found.');
+        }
+
+        $size = filesize($fullPath);
+        $mime = mime_content_type($fullPath) ?: 'video/mp4';
+
+        // Default response headers
+        $headers = [
+            'Content-Type' => $mime,
+            'Accept-Ranges' => 'bytes',
+            'Cache-Control' => 'private, max-age=3600',
+            'Pragma' => 'public',
+        ];
+
+        // Default chunk size (~5MB)
+        $chunkSize = 5 * 1024 * 1024;
+
+        // Handle range request
+        if ($request->headers->has('Range')) {
+            $range = $request->header('Range');
+
+            if (preg_match('/bytes=(\d+)-(\d*)/', $range, $matches)) {
+                $start = intval($matches[1]);
+                $end = ($matches[2] !== '') ? intval($matches[2]) : ($start + $chunkSize - 1);
+                if ($end >= $size) $end = $size - 1;
+
+                $length = $end - $start + 1;
+
+                $stream = function () use ($fullPath, $start, $length) {
+                    $fh = fopen($fullPath, 'rb');
+                    fseek($fh, $start);
+                    $bytesSent = 0;
+                    $buffer = 8192;
+
+                    while (!feof($fh) && $bytesSent < $length) {
+                        $read = min($buffer, $length - $bytesSent);
+                        echo fread($fh, $read);
+                        $bytesSent += $read;
+                        flush();
+                    }
+
+                    fclose($fh);
+                };
+
+                return response()->stream($stream, 206, array_merge($headers, [
+                    'Content-Range' => "bytes {$start}-{$end}/{$size}",
+                    'Content-Length' => $length,
+                ]));
+            }
+        }
+
+        // Default to start at 0 with chunked size
+        $start = 0;
+        $end = $chunkSize - 1;
+        if ($end >= $size) $end = $size - 1;
+        $length = $end - $start + 1;
+
+        $stream = function () use ($fullPath, $start, $length) {
+            $fh = fopen($fullPath, 'rb');
+            fseek($fh, $start);
+            $bytesSent = 0;
+            $buffer = 8192;
+
+            while (!feof($fh) && $bytesSent < $length) {
+                $read = min($buffer, $length - $bytesSent);
+                echo fread($fh, $read);
+                $bytesSent += $read;
+                flush();
+            }
+
+            fclose($fh);
+        };
+
+        return response()->stream($stream, 206, array_merge($headers, [
+            'Content-Range' => "bytes {$start}-{$end}/{$size}",
+            'Content-Length' => $length,
+        ]));
     }
 }

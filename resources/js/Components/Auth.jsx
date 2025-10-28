@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios, { csrf } from "../utils/api";
+import { showToast } from "../utils/toast";
 import { useNavigate } from "react-router-dom";
 
 export default function Auth() {
@@ -36,9 +37,15 @@ export default function Auth() {
     setLoading(true);
     setErrors({});
     try {
-       await csrf();
-       await axios.post("/login", loginForm);
-      navigate("/dashboard");
+      await csrf();
+      const { data } = await axios.post("/login", loginForm);
+      if (data.success) {
+        console.log(data.success)
+        showToast("Login successful!", "success");
+        navigate(`/dashboard`);
+      } else {
+        setErrors({ general: "Invalid credentials." });
+      }
     } catch (err) {
       if (err.response?.data?.errors) setErrors(err.response.data.errors);
       else setErrors({ general: "Invalid credentials." });
@@ -54,7 +61,7 @@ export default function Auth() {
     setErrors({});
     try {
       const res = await axios.post("/register", registerForm);
-      alert("Registration successful. Please login!");
+      showToast("Registration successful. Please login!", "success");
       setActiveTab("login");
     } catch (err) {
       if (err.response?.data?.errors) setErrors(err.response.data.errors);
@@ -184,8 +191,8 @@ export default function Auth() {
                   onChange={(e) => handleChange(e, "register")}
                 />
                 {errors.email && (
-                    <small className="text-danger">{errors.email[0]}</small>
-                  )}
+                  <small className="text-danger">{errors.email[0]}</small>
+                )}
               </div>
 
               <div className="form-row d-flex mt-2">
@@ -227,8 +234,8 @@ export default function Auth() {
                   onChange={(e) => handleChange(e, "register")}
                 />
                 {errors.dob && (
-                    <small className="text-danger">{errors.dob[0]}</small>
-                  )}
+                  <small className="text-danger">{errors.dob[0]}</small>
+                )}
               </div>
 
               <div className="form-group mt-2">
@@ -245,8 +252,8 @@ export default function Auth() {
                   <option value="other">Other</option>
                 </select>
                 {errors.gender && (
-                    <small className="text-danger">{errors.gender[0]}</small>
-                  )}
+                  <small className="text-danger">{errors.gender[0]}</small>
+                )}
               </div>
 
               <button type="submit" className="btn btn-primary w-100 mt-3">

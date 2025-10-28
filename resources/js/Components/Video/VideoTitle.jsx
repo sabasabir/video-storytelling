@@ -35,7 +35,6 @@ export default function VideoTitle({
     if (maxLength && title.length > maxLength) {
       truncated = title.substring(0, maxLength) + "...";
     } else {
-        console.log(truncated.length)
       while (context.measureText(truncated).width > maxWidth - 20 && truncated.length > 0) {
         truncated = truncated.substring(0, truncated.length - 1);
       }

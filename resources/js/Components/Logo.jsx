@@ -1,7 +1,6 @@
 import React from "react";
 
 export default function Logo({ className = "" }) {
-    console.log(className)
     return (
         <div className={`d-flex align-items-center ${className}`}>
             

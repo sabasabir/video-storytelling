@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "../utils/api";
 import Navbar from "../Components/Navbar";
-import VideoCard from "../Components/VideoCard";
+import VideoTitle from "../Components/Video/VideoTitle"
 
 export default function VideoPlayerPage() {
     const { id } = useParams();
@@ -56,14 +56,14 @@ export default function VideoPlayerPage() {
                             <div className="d-flex align-items-center">
                                 <img
                                     src={video.user?.avatar || "/assets/img/default.png"}
-                                    alt={video.user?.name || "User"}
+                                    alt={video.user?.full_name || "User"}
                                     className="rounded-circle me-2"
                                     width="44"
                                     height="44"
                                 />
                                 <div>
                                     <div className="fw-semibold">
-                                        {video.user?.name || "Unknown User"}
+                                        {video.user?.full_name || "Unknown User"}
                                     </div>
                                     <small className="text-muted">1.2K subscribers</small>
                                 </div>
@@ -115,15 +115,9 @@ export default function VideoPlayerPage() {
                                             />
                                         </div>
                                         <div style={{ width: "60%" }}>
-                                            <h6
-                                                className="fw-semibold mb-1 text-truncate"
-                                                title={v.title}
-                                                style={{ fontSize: "0.9rem" }}
-                                            >
-                                                {v.title}
-                                            </h6>
+                                            <VideoTitle title={v.title} maxLength={1000} className="text-dark" />
                                             <small className="text-muted d-block">
-                                                {v.user?.name || "Unknown"}
+                                                {v.user?.full_name || "Unknown"}
                                             </small>
                                             <small className="text-muted">
                                                 {v.views || 0} views

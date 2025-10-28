@@ -70,7 +70,6 @@ export default function Dashboard() {
                                 {videos.length === 1 ? "Video" : "Videos"}
                             </span>
                         </div>
-
                         <VideoList videos={videos} />
                     </section>
                 )}
