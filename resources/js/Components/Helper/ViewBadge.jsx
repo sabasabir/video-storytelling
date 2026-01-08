@@ -6,7 +6,7 @@ export default function CountBadge({
     className = "", // optional styling
 }) {
     return (
-        <div className={`btn btn-sm d-flex align-items-center text-muted ${className}`}>
+        <div className={` text-muted ${className}`}>
             <span>
                 {count} {label}
             </span>

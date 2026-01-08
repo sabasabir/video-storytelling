@@ -262,7 +262,6 @@ class VideoController extends Controller
     }
     public function stream(Video $video, Request $request)
     {
-        // Optional: remove this check if videos should be public
         if ($video->user_id !== Auth::id()) {
             abort(403);
         }
@@ -274,19 +273,13 @@ class VideoController extends Controller
 
         $size = filesize($fullPath);
         $mime = mime_content_type($fullPath) ?: 'video/mp4';
-
-        // Default response headers
         $headers = [
             'Content-Type' => $mime,
             'Accept-Ranges' => 'bytes',
             'Cache-Control' => 'private, max-age=3600',
             'Pragma' => 'public',
         ];
-
-        // Default chunk size (~5MB)
         $chunkSize = 5 * 1024 * 1024;
-
-        // Handle range request
         if ($request->headers->has('Range')) {
             $range = $request->header('Range');
 
@@ -319,8 +312,6 @@ class VideoController extends Controller
                 ]));
             }
         }
-
-        // Default to start at 0 with chunked size
         $start = 0;
         $end = $chunkSize - 1;
         if ($end >= $size) $end = $size - 1;

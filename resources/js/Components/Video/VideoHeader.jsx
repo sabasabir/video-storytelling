@@ -4,7 +4,7 @@ import MenueButton from "./MenuButton";
 
 export default function VideoHeader({video, title, uploader }) {
     return (
-        <div className="d-flex align-items-center mb-2">
+        <div className="d-flex align-items-center">
             <img
                 src={uploader?.avatar || "/assets/img/default.png"}
                 alt={uploader?.first_name}
@@ -13,8 +13,7 @@ export default function VideoHeader({video, title, uploader }) {
                 height="36"
             />
             <div className="w-100">
-                <VideoTitle title={title} maxLength={1000} className="text-dark" />
-                <small className="text-muted">{uploader?.first_name+' '+uploader?.last_name  || "Unknown"}</small>
+                <VideoTitle title={title} className="text-dark" />
             </div>
             <MenueButton video={video} />
         </div>

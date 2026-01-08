@@ -42,7 +42,7 @@ export default function Auth() {
       if (data.success) {
         console.log(data.success)
         showToast("Login successful!", "success");
-        navigate(`/dashboard`);
+        setTimeout(() => navigate("/dashboard"), 500);
       } else {
         setErrors({ general: "Invalid credentials." });
       }

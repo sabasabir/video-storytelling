@@ -21,9 +21,9 @@ export default function MenueButton({ video, onDelete }) {
         }
     };
     return (
-        < div className="m-2 dropdown" >
+        < div className="dropdown" >
             <button
-                className="btn btn-light btn-sm rounded-circle shadow-sm"
+                className="btn btn-sm "
                 type="button"
                 data-bs-toggle="dropdown"
             >

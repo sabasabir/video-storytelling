@@ -238,10 +238,6 @@ input.error {
    Video Card
 ============================== */
 .video-card {
-  border: 1px solid #dee2e6;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -250,7 +246,7 @@ input.error {
 
 .video-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  /* box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); */
 }
 
 .video-wrapper {

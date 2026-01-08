@@ -3,6 +3,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "../utils/api";
 import Navbar from "../Components/Navbar";
 import VideoTitle from "../Components/Video/VideoTitle"
+import LikeButton from "../Components/Helper/LikeButton";
+import { timeAgo } from "../utils/timeAgo";
 
 export default function VideoPlayerPage() {
     const { id } = useParams();
@@ -65,24 +67,22 @@ export default function VideoPlayerPage() {
                                     <div className="fw-semibold">
                                         {video.user?.full_name || "Unknown User"}
                                     </div>
-                                    <small className="text-muted">1.2K subscribers</small>
                                 </div>
                             </div>
 
                             <div>
-                                <button className="btn btn-dark btn-sm rounded-pill px-3 me-2">
-                                    Subscribe
-                                </button>
-                                <button className="btn btn-outline-secondary btn-sm rounded-pill">
-                                    <i className="bi bi-hand-thumbs-up me-1"></i> Like
-                                </button>
+                                <LikeButton
+                                    likeableType="video"
+                                    likeableId={video.id}
+                                    initialCount={video.likes_count || 0}
+                                />
                             </div>
                         </div>
 
                         {/* Description */}
                         <div className="bg-white rounded-3 p-3 shadow-sm">
                             <small className="text-muted">
-                                {new Date(video.created_at).toLocaleDateString()} •{" "}
+                                {timeAgo(video.created_at)} •{" "}
                                 {video.views || 0} views
                             </small>
                             <p className="mt-2 mb-0">
@@ -120,7 +120,7 @@ export default function VideoPlayerPage() {
                                                 {v.user?.full_name || "Unknown"}
                                             </small>
                                             <small className="text-muted">
-                                                {v.views || 0} views
+                                                {v.views || "45K"} views
                                             </small>
                                         </div>
                                     </div>

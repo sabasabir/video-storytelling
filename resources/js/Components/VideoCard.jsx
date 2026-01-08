@@ -21,26 +21,27 @@ export default function VideoCard({ video }) {
   };
 
   return (
-    <div
-      className="card shadow-sm border-0 rounded-4 overflow-hidden mb-4 hover-shadow"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onClick={() => navigate(`/watch/${video.id}`)} // open big player page
-      style={{ cursor: "pointer" }}
-    >
-      <div className="ratio ratio-16x9 bg-black position-relative">
+    <div className="video-card">
+      <div className="position-relative ratio ratio-16x9"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onClick={() => navigate(`/watch/${video.id}`)}
+        style={{ cursor: "pointer" }}>
         <video
           ref={videoRef}
           src={`/videos/${video.id}/stream`}
-          className="w-100 h-100"
+          className="w-100 h-100 rounded-4"
           muted
           preload="metadata"
           style={{ objectFit: "cover" }}
         />
       </div>
 
-      <div className="card-body bg-white">
+      <div className="card-body">
         <VideoHeader video={video} title={video.title} uploader={video.user} />
+        <div className="ml-2">
+          <small className="text-muted">{video.user?.first_name + ' ' + video.user?.last_name || "Unknown"}</small>
+        </div>
         <VideoMeta video={video} />
       </div>
     </div>
